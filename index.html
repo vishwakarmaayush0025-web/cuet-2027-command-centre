@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07131d">
+<meta name="description" content="CUET UG 2027 countdown and Class 12 PCM chapter tracker.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>CUET 2027 Command Centre</title>
+<style>
+:root{color-scheme:dark;--bg:#07131d;--panel:#0d202d;--panel2:#112a38;--line:#294452;--teal:#45d7c4;--muted:#9bb0bd;--white:#f2f7f8;--green:#65d6a3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 110%,#06404a 0%,var(--bg) 55%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding:0 14px 40px}
+header{max-width:900px;margin:auto;padding:20px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:800;letter-spacing:.11em;font-size:12px;color:var(--teal)}h1{font:700 clamp(28px,7vw,46px)/1.08 Georgia,serif;margin:7px 0 0}
+main{max-width:900px;margin:auto}.tabs{display:flex;gap:8px;position:sticky;top:0;background:#07131df2;padding:10px 0;z-index:3;backdrop-filter:blur(12px)}
+.tab,button{border:1px solid var(--line);background:var(--panel2);color:var(--white);border-radius:11px;padding:10px 14px;font-size:13px;font-weight:650;cursor:pointer}.tab.active{background:#123d42;border-color:var(--teal);color:#aaf7e9}
+.panel{background:#0c1d29ed;border:1px solid var(--line);border-radius:18px;padding:17px;margin:10px 0 16px}
+.hero{text-align:center;padding:24px 12px}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--muted);font-weight:700}.big{font:700 clamp(43px,12vw,72px)/1.1 Georgia,serif;color:var(--teal);margin:8px 0}.sub{color:var(--muted);font-size:13px}.target{display:inline-block;border:1px solid var(--teal);border-radius:999px;padding:9px 16px;margin-top:15px;font-size:13px}
+.progress{height:9px;background:#233947;border-radius:99px;overflow:hidden;margin:15px 0 7px}.bar{height:100%;background:linear-gradient(90deg,#31bcae,#70e1b4);width:0;transition:width .2s}
+.stats{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px}
+.section-title{font:700 21px Georgia,serif;margin:0 0 5px}.muted{color:var(--muted);font-size:12px;line-height:1.5}
+.daygrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:14px}.day{display:flex;align-items:center;justify-content:center;gap:3px;min-height:38px;border:1px solid #405765;border-radius:9px;background:#102633;font-size:12px;cursor:pointer}.day input{accent-color:var(--teal);margin:0;width:15px;height:15px}.day.done{background:#123d39;border-color:#43c9a9;color:#aaf2df;text-decoration:line-through}
+.subjects{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.subject{flex:1;min-width:95px;text-align:center}.subject strong{display:block;font-size:22px;color:var(--teal)}.subject span{font-size:11px;color:var(--muted)}
+.chapter{border:1px solid var(--line);border-radius:13px;padding:13px;margin:9px 0;background:#0e2330}.chapter-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.chapter-name{font-size:14px;font-weight:700;line-height:1.35}.chapter-count{font-size:11px;color:var(--teal);white-space:nowrap}.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.check{display:flex;align-items:center;gap:7px;font-size:12px;color:#d4e0e5}.check input{width:17px;height:17px;accent-color:var(--teal);flex:none}
+.subject-head{display:flex;justify-content:space-between;align-items:center;margin:20px 0 8px}.subject-head h3{font:700 20px Georgia,serif;margin:0}.pill{font-size:11px;color:var(--teal);border:1px solid #28645f;padding:5px 9px;border-radius:99px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.primary{background:#164c4a;border-color:var(--teal)}.danger{border-color:#78464a;color:#ffc4c4}
+input[type=date]{background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--white);padding:9px}
+.hidden{display:none!important}.foot{text-align:center;color:var(--muted);font:italic 19px Georgia,serif;margin:22px 0 8px}
+@media(min-width:650px){.checks{grid-template-columns:repeat(3,minmax(0,1fr))}.daygrid{grid-template-columns:repeat(10,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">PERSONAL STUDY DASHBOARD</div><h1>CUET 2027<br>Command Centre</h1></div><button id="installBtn" class="primary hidden">Install app</button></header>
+<main>
+<nav class="tabs"><button class="tab active" data-tab="countdown">Countdown</button><button class="tab" data-tab="chapters">Chapter tracker</button></nav>
+<section id="countdown">
+<div class="panel hero">
+<div class="eyebrow">THE ROAD TO CUET UG</div><div class="big"><span id="remaining">158</span> DAYS</div><div class="sub">remaining until your target date</div>
+<div class="target">Target date: <input id="targetDate" type="date" value="2027-06-01"></div>
+<div class="progress"><div class="bar" id="dayBar"></div></div><div class="stats"><span id="dayDone">0 days crossed</span><span id="dayPct">0%</span></div>
+</div>
+<div class="panel">
+<h2 class="section-title">Daily crossing tracker</h2><p class="muted">Tap a day after it has completely passed. Your marks stay saved on this device.</p>
+<div class="daygrid" id="dayGrid"></div>
+<div class="actions"><button id="crossNext" class="primary">Cross off next unmarked day</button><button id="undoDay">Undo latest mark</button><button id="clearDays" class="danger">Reset days</button></div>
+</div>
+</section>
+<section id="chapters" class="hidden">
+<div class="panel">
+<h2 class="section-title">Class 12 PCM progress</h2><p class="muted">37 chapters · 6 checkpoints each · 222 total checkpoints. Complete each stage and tick it off.</p>
+<div class="big" style="font-size:42px"><span id="chapterPct">0%</span></div><div class="progress"><div class="bar" id="chapterBar"></div></div><div class="stats"><span id="taskCount">0 / 222 checkpoints</span><span id="finishedCount">0 / 37 chapters complete</span></div>
+<div class="subjects" id="subjectStats"></div>
+</div>
+<div id="chapterLists"></div>
+<div class="actions"><button id="export" class="primary">Export my progress</button><button id="importBtn">Import progress</button><input id="importFile" type="file" accept="application/json" class="hidden"><button id="resetChapters" class="danger">Reset chapter tracker</button></div>
+<p class="muted">Export a backup before changing phones or clearing browser data. Progress is stored locally on this device.</p>
+</section>
+<div class="foot">ONE DAY AT A TIME.</div>
+<p class="muted" style="text-align:center">The 1 June 2027 target is provisional until NTA publishes the official CUET UG 2027 schedule.</p>
+</main>
+<script>
+const stages=['Theory','NCERT','Homework (HW)','Formulas','Chapter PYQs','NEET PYQs'];
+const curriculum={
+'Physics':['Electric Charges and Fields','Electrostatic Potential and Capacitance','Current Electricity','Moving Charges and Magnetism','Magnetism and Matter','Electromagnetic Induction','Alternating Current','Electromagnetic Waves','Ray Optics and Optical Instruments','Wave Optics','Dual Nature of Radiation and Matter','Atoms','Nuclei','Semiconductor Electronics'],
+'Chemistry':['Solutions','Electrochemistry','Chemical Kinetics','The d- and f-Block Elements','Coordination Compounds','Haloalkanes and Haloarenes','Alcohols, Phenols and Ethers','Aldehydes, Ketones and Carboxylic Acids','Amines','Biomolecules'],
+'Mathematics':['Relations and Functions','Inverse Trigonometric Functions','Matrices','Determinants','Continuity and Differentiability','Application of Derivatives','Integrals','Application of Integrals','Differential Equations','Vector Algebra','Three-Dimensional Geometry','Linear Programming','Probability']
+};
+const KEY='cuet27-command-centre-v1';
+let state={days:[],tasks:{}};
+try{state={...state,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));renderAll()}
+function dateCount(){const d=new Date(document.getElementById('targetDate').value+'T00:00:00');const n=new Date();n.setHours(0,0,0,0);return Math.max(0,Math.ceil((d-n)/86400000))}
+function renderDays(){
+ const total=dateCount(),grid=document.getElementById('dayGrid');grid.innerHTML='';
+ for(let i=1;i<=total;i++){const label=document.createElement('label');label.className='day'+(state.days.includes(i)?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=state.days.includes(i);cb.addEventListener('change',()=>{state.days=cb.checked?[...state.days,i]:state.days.filter(x=>x!==i);save()});label.append(cb,document.createTextNode(i));grid.append(label)}
+ const n=state.days.length,p=total?Math.min(100,Math.round(n/total*100)):100;
+ document.getElementById('remaining').textContent=total;document.getElementById('dayDone').textContent=`${n} days crossed`;document.getElementById('dayPct').textContent=p+'%';document.getElementById('dayBar').style.width=p+'%';
+}
+function renderChapters(){
+ const host=document.getElementById('chapterLists');host.innerHTML='';let all=0,done=0,finished=0;const bySubject={};
+ Object.entries(curriculum).forEach(([subject,chapters])=>{
+  let sd=0,st=chapters.length*stages.length;const head=document.createElement('div');head.className='subject-head';const h=document.createElement('h3');h.textContent=subject;const pill=document.createElement('span');pill.className='pill';pill.textContent=chapters.length+' chapters';head.append(h,pill);host.append(head);
+  chapters.forEach((name,index)=>{
+   const id=subject+'-'+index;const checks=state.tasks[id]||[];sd+=checks.length;all+=stages.length;done+=checks.length;if(checks.length===stages.length)finished++;
+   const card=document.createElement('article');card.className='chapter';const top=document.createElement('div');top.className='chapter-top';const title=document.createElement('div');title.className='chapter-name';title.textContent=(index+1)+'. '+name;const count=document.createElement('div');count.className='chapter-count';count.textContent=checks.length+'/6';top.append(title,count);card.append(top);
+   const row=document.createElement('div');row.className='checks';stages.forEach((stage,j)=>{const label=document.createElement('label');label.className='check';const cb=document.createElement('input');cb.type='checkbox';cb.checked=checks.includes(j);cb.addEventListener('change',()=>{const next=new Set(state.tasks[id]||[]);cb.checked?next.add(j):next.delete(j);state.tasks[id]=[...next];save()});label.append(cb,document.createTextNode(stage));row.append(label)});card.append(row);host.append(card);
+  });bySubject[subject]={done:sd,total:st};
+ });
+ const pct=all?Math.round(done/all*100):0;document.getElementById('chapterPct').textContent=pct+'%';document.getElementById('chapterBar').style.width=pct+'%';document.getElementById('taskCount').textContent=done+' / '+all+' checkpoints';document.getElementById('finishedCount').textContent=finished+' / 37 chapters complete';
+ const stats=document.getElementById('subjectStats');stats.innerHTML='';Object.entries(bySubject).forEach(([s,v])=>{const d=document.createElement('div');d.className='subject';const strong=document.createElement('strong');strong.textContent=Math.round(v.done/v.total*100)+'%';const span=document.createElement('span');span.textContent=s;d.append(strong,span);stats.append(d)});
+}
+function renderAll(){renderDays();renderChapters()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('countdown').classList.toggle('hidden',b.dataset.tab!=='countdown');document.getElementById('chapters').classList.toggle('hidden',b.dataset.tab!=='chapters')}));
+document.getElementById('targetDate').addEventListener('change',renderDays);
+document.getElementById('crossNext').onclick=()=>{const total=dateCount();for(let i=1;i<=total;i++)if(!state.days.includes(i)){state.days.push(i);break}save()};
+document.getElementById('undoDay').onclick=()=>{state.days.pop();save()};
+document.getElementById('clearDays').onclick=()=>{if(confirm('Reset all crossed days?')){state.days=[];save()}};
+document.getElementById('resetChapters').onclick=()=>{if(confirm('Reset all 222 chapter checkpoints?')){state.tasks={};save()}};
+document.getElementById('export').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cuet-2027-progress-backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text());if(!Array.isArray(v.days)||typeof v.tasks!=='object')throw Error();state=v;save();alert('Progress imported.')}catch(err){alert('That backup file could not be read.')}};
+let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;document.getElementById('installBtn').classList.remove('hidden')});
+document.getElementById('installBtn').onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;document.getElementById('installBtn').classList.add('hidden')}};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+renderAll();
+</script>
+</body></html>
